@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080d16">
+  <title>Button Hover Animation</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header>
+      <h1>Button Hover Animation</h1>
+      <p>Explore interactive CSS button effects. Hover or tap a button to preview its animation.</p>
+    </header>
+
+    <section class="gallery" aria-label="Button hover animation examples">
+      <article class="demo-card">
+        <div class="card-head"><h2>Glow Effect</h2><p>Soft glowing button</p></div>
+        <div class="stage"><button class="fx-btn glow">HOVER ME</button></div>
+        <pre><code>.glow:hover {
+  box-shadow:
+    0 0 10px #2563eb,
+    0 0 20px #2563eb,
+    0 0 40px #2563eb;
+  transform: translateY(-2px);
+}</code></pre>
+      </article>
+
+      <article class="demo-card">
+        <div class="card-head"><h2>Fill Left</h2><p>Background fills from left</p></div>
+        <div class="stage"><button class="fx-btn fill-left">HOVER ME</button></div>
+        <pre><code>.fill-left { position: relative; isolation: isolate; }
+.fill-left::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 0;
+  background: #00f5ff;
+  transition: width .4s ease;
+  z-index: -1;
+}
+.fill-left:hover::before { width: 100%; }</code></pre>
+      </article>
+
+      <article class="demo-card">
+        <div class="card-head"><h2>Fill Right</h2><p>Background fills from right</p></div>
+        <div class="stage"><button class="fx-btn fill-right">HOVER ME</button></div>
+        <pre><code>.fill-right { position: relative; isolation: isolate; }
+.fill-right::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 0;
+  background: #ff4d6d;
+  transition: width .4s ease;
+  z-index: -1;
+}
+.fill-right:hover::before { width: 100%; }</code></pre>
+      </article>
+
+      <article class="demo-card">
+        <div class="card-head"><h2>Center Fill</h2><p>Radial color animation</p></div>
+        <div class="stage"><button class="fx-btn center-fill">HOVER ME</button></div>
+        <pre><code>.center-fill { position: relative; isolation: isolate; }
+.center-fill::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: 0;
+  height: 0;
+  margin: auto;
+  border-radius: 50%;
+  background: #a855f7;
+  transition: width .4s ease, height .4s ease;
+  z-index: -1;
+}
+.center-fill:hover::before {
+  width: 300%;
+  height: 300%;
+}</code></pre>
+      </article>
+
+      <article class="demo-card">
+        <div class="card-head"><h2>Shine Sweep</h2><p>Light sweep animation</p></div>
+        <div class="stage"><button class="fx-btn shine">HOVER ME</button></div>
+        <pre><code>.shine { position: relative; overflow: hidden; }
+.shine::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 50%;
+  height: 100%;
+  background: rgba(255,255,255,.35);
+  transform: skewX(-20deg);
+}
+.shine:hover::after {
+  left: 130%;
+  transition: left .5s ease;
+}</code></pre>
+      </article>
+
+      <article class="demo-card">
+        <div class="card-head"><h2>3D Press</h2><p>Physical button effect</p></div>
+        <div class="stage"><button class="fx-btn press">PRESS ME</button></div>
+        <pre><code>.press { box-shadow: 0 5px #b93812; }
+.press:hover {
+  transform: translateY(2px);
+  box-shadow: 0 2px #b93812;
+}</code></pre>
+      </article>
+
+      <article class="demo-card">
+        <div class="card-head"><h2>Border Glow</h2><p>Animated glowing border</p></div>
+        <div class="stage"><button class="fx-btn border-glow">HOVER ME</button></div>
+        <pre><code>.border-glow:hover {
+  border-color: #22d3ee;
+  box-shadow:
+    0 0 5px #22d3ee,
+    0 0 15px #22d3ee,
+    inset 0 0 5px #22d3ee;
+}</code></pre>
+      </article>
+
+      <article class="demo-card">
+        <div class="card-head"><h2>Ripple</h2><p>Expanding ripple effect</p></div>
+        <div class="stage"><button class="fx-btn ripple">CLICK ME</button></div>
+        <pre><code>.ripple { position: relative; overflow: hidden; }
+.ripple:active::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  transform: scale(0);
+  animation: ripple .5s ease-out;
+}
+@keyframes ripple {
+  to { transform: scale(2); opacity: 0; }
+}</code></pre>
+      </article>
+
+      <article class="demo-card">
+        <div class="card-head"><h2>Text Slide</h2><p>Text replacement animation</p></div>
+        <div class="stage"><button class="fx-btn text-slide"><span>HOVER ME</span><span>LET'S GO</span></button></div>
+        <pre><code>.text-slide { position: relative; overflow: hidden; }
+.text-slide span { display: block; transition: transform .4s ease; }
+.text-slide:hover span:first-child { transform: translateY(-150%); }
+.text-slide span:last-child {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  transform: translateY(150%);
+}
+.text-slide:hover span:last-child { transform: translateY(0); }</code></pre>
+      </article>
+
+      <article class="demo-card">
+        <div class="card-head"><h2>Neon</h2><p>Cyberpunk neon effect</p></div>
+        <div class="stage"><button class="fx-btn neon">NEON</button></div>
+        <pre><code>.neon:hover {
+  color: #00ffcc;
+  background: #00ffcc;
+  box-shadow:
+    0 0 5px #00ffcc,
+    0 0 25px #00ffcc,
+    0 0 50px #00ffcc;
+}</code></pre>
+      </article>
+
+      <article class="demo-card">
+        <div class="card-head"><h2>Gradient</h2><p>Animated gradient</p></div>
+        <div class="stage"><button class="fx-btn gradient">GRADIENT</button></div>
+        <pre><code>.gradient:hover {
+  background-position: 100%;
+  transform: scale(1.1);
+}</code></pre>
+      </article>
+
+      <article class="demo-card">
+        <div class="card-head"><h2>Rotate</h2><p>Rotation hover effect</p></div>
+        <div class="stage"><button class="fx-btn rotate">ROTATE</button></div>
+        <pre><code>.rotate:hover {
+  transform: rotate(8deg) scale(1.08);
+}</code></pre>
+      </article>
+    </section>
+    <footer>PURE HTML · CSS HOVER EFFECTS · RESPONSIVE GALLERY</footer>
+  </main>
+</body>
+</html>
